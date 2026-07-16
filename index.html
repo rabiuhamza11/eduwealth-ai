@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduWealth AI — Global AI-Powered Education Platform</title>
+<meta name="description" content="The world's leading AI-powered education ecosystem. Learn, teach, certify, and grow with 18 specialized AI tutors, course marketplace, virtual classrooms, and career development.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,-apple-system,sans-serif}
+:root{--primary:#4F46E5;--primary-dark:#3730A3;--accent:#10B981;--gold:#F59E0B;--dark:#0F172A;--light:#F8FAFC;--card:#FFFFFF;--border:#E2E8F0;--text:#1E293B;--text-light:#64748B}
+body{background:var(--light);color:var(--text);overflow-x:hidden}
+.header{position:fixed;top:0;left:0;right:0;background:rgba(15,23,42,0.95);backdrop-filter:blur(20px);z-index:1000;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.1)}
+.logo{font-size:24px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px}
+.logo span{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{color:#94A3B8;text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--primary);color:#fff;padding:10px 24px;border-radius:8px;font-size:14px;font-weight:600;border:none;cursor:pointer;transition:transform 0.2s}
+.nav-cta:hover{transform:scale(1.05)}
+.hero{background:linear-gradient(135deg,#0F172A 0%,#1E1B4B 50%,#312E81 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 24px 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%,rgba(79,70,229,0.15),transparent 50%),radial-gradient(circle at 70% 50%,rgba(16,185,129,0.1),transparent 50%);animation:float 20s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+.hero-content{position:relative;z-index:1;max-width:900px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(79,70,229,0.2);border:1px solid rgba(79,70,229,0.4);color:#A5B4FC;padding:8px 20px;border-radius:100px;font-size:13px;font-weight:600;margin-bottom:24px}
+.hero h1{font-size:56px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:24px}
+.hero h1 span{background:linear-gradient(135deg,#818CF8,#34D399);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:20px;color:#94A3B8;line-height:1.6;margin-bottom:40px;max-width:700px;margin-left:auto;margin-right:auto}
+.hero-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,var(--primary),#7C3AED);color:#fff;padding:16px 40px;border-radius:12px;font-size:16px;font-weight:700;border:none;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;text-decoration:none;display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(79,70,229,0.4)}
+.btn-secondary{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:16px 40px;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-block}
+.btn-secondary:hover{background:rgba(255,255,255,0.15)}
+.hero-stats{display:flex;gap:48px;justify-content:center;margin-top:60px;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-num{font-size:36px;font-weight:800;color:#fff}
+.hero-stat-label{font-size:14px;color:#64748B;margin-top:4px}
+.section{padding:80px 24px;max-width:1200px;margin:0 auto}
+.section-title{text-align:center;margin-bottom:60px}
+.section-title h2{font-size:40px;font-weight:800;color:var(--dark);margin-bottom:16px}
+.section-title p{font-size:18px;color:var(--text-light);max-width:600px;margin:0 auto}
+.module-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.module-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;transition:transform 0.2s,box-shadow 0.2s;cursor:pointer}
+.module-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.08)}
+.module-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:20px}
+.module-card h3{font-size:20px;font-weight:700;margin-bottom:12px;color:var(--dark)}
+.module-card p{font-size:14px;color:var(--text-light);line-height:1.6}
+.module-card ul{margin-top:16px;list-style:none}
+.module-card ul li{font-size:13px;color:var(--text-light);padding:4px 0;display:flex;align-items:center;gap:8px}
+.module-card ul li::before{content:'✓';color:var(--accent);font-weight:bold}
+.icon-purple{background:#EEF2FF;color:#4F46E5}
+.icon-green{background:#ECFDF5;color:#10B981}
+.icon-orange{background:#FFF7ED;color:#F59E0B}
+.icon-blue{background:#EFF6FF;color:#3B82F6}
+.icon-red{background:#FEF2F2;color:#EF4444}
+.icon-pink{background:#FDF2F8;color:#EC4899}
+.icon-indigo{background:#EEF2FF;color:#6366F1}
+.icon-teal{background:#F0FDFA;color:#14B8A6}
+.agent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.agent-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;transition:transform 0.2s}
+.agent-card:hover{transform:scale(1.03);border-color:var(--primary)}
+.agent-avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;margin:0 auto 12px}
+.agent-card h4{font-size:16px;font-weight:700;color:var(--dark);margin-bottom:4px}
+.agent-card .role{font-size:12px;color:var(--primary);font-weight:600;margin-bottom:8px}
+.agent-card .specialization{font-size:13px;color:var(--text-light)}
+.agent-card .status{display:inline-block;margin-top:8px;padding:2px 12px;background:#ECFDF5;color:#10B981;border-radius:100px;font-size:11px;font-weight:600}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:1000px;margin:0 auto}
+.pricing-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;position:relative;transition:transform 0.2s}
+.pricing-card:hover{transform:translateY(-4px)}
+.pricing-card.featured{border-color:var(--primary);border-width:2px}
+.pricing-card.featured::before{content:'Most Popular';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;padding:4px 16px;border-radius:100px;font-size:12px;font-weight:600}
+.pricing-card h3{font-size:20px;font-weight:700;color:var(--dark);margin-bottom:8px}
+.pricing-card .price{font-size:40px;font-weight:800;color:var(--dark);margin:16px 0}
+.pricing-card .price small{font-size:16px;font-weight:400;color:var(--text-light)}
+.pricing-card .features{list-style:none;margin-top:24px}
+.pricing-card .features li{padding:8px 0;font-size:14px;color:var(--text-light);display:flex;align-items:center;gap:8px}
+.pricing-card .features li::before{content:'✓';color:var(--accent);font-weight:bold}
+.pricing-card .btn{display:block;text-align:center;margin-top:24px;padding:12px;border-radius:8px;font-weight:600;text-decoration:none;font-size:14px}
+.pricing-card .btn-primary-plan{background:var(--primary);color:#fff}
+.pricing-card .btn-secondary-plan{background:var(--light);color:var(--primary);border:1px solid var(--border)}
+.revenue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.revenue-card{background:linear-gradient(135deg,var(--card),#F8FAFC);border:1px solid var(--border);border-radius:14px;padding:28px}
+.revenue-card h4{font-size:18px;font-weight:700;color:var(--dark);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.revenue-card p{font-size:14px;color:var(--text-light);line-height:1.6}
+.revenue-card .streams{margin-top:12px}
+.revenue-card .streams span{display:inline-block;background:#EEF2FF;color:var(--primary);padding:4px 12px;border-radius:100px;font-size:12px;font-weight:600;margin:4px 4px 4px 0}
+.gamification{background:linear-gradient(135deg,#1E1B4B,#312E81);border-radius:24px;padding:48px;color:#fff;text-align:center;margin:40px auto;max-width:1000px}
+.gamification h2{font-size:36px;font-weight:800;margin-bottom:16px}
+.gamification p{font-size:18px;color:#A5B4FC;margin-bottom:32px}
+.gamification-features{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.gamification-features span{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);padding:12px 24px;border-radius:100px;font-size:14px;font-weight:600}
+.footer{background:var(--dark);color:#94A3B8;padding:60px 24px;text-align:center}
+.footer-logo{font-size:24px;font-weight:800;color:#fff;margin-bottom:16px}
+.footer-links{display:flex;gap:32px;justify-content:center;margin:24px 0;flex-wrap:wrap}
+.footer-links a{color:#94A3B8;text-decoration:none;font-size:14px}
+.footer-links a:hover{color:#fff}
+.footer-bottom{margin-top:24px;font-size:13px;color:#475569}
+.payment-bar{background:linear-gradient(135deg,#10B981,#059669);color:#fff;text-align:center;padding:12px;font-size:14px;font-weight:600}
+.badge-bar{display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.badge-bar span{background:rgba(79,70,229,0.15);color:#A5B4FC;padding:4px 14px;border-radius:100px;font-size:12px;font-weight:600}
+@media(max-width:768px){.hero h1{font-size:36px}.hero p{font-size:16px}.section-title h2{font-size:28px}.nav-links{display:none}.hero-stats{gap:24px}}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="logo">📚 Edu<span>Wealth</span> AI</div>
+<nav class="nav-links">
+<a href="#modules">Modules</a>
+<a href="#agents">AI Tutors</a>
+<a href="#pricing">Pricing</a>
+<a href="#revenue">Revenue</a>
+<a href="#community">Community</a>
+</nav>
+<button class="nav-cta" onclick="window.open('https://harz-shop.vercel.app','_blank')">Get Started</button>
+</div>
+
+<section class="hero">
+<div class="hero-content">
+<div class="hero-badge">🌍 Built for 195+ Countries • 50+ Languages</div>
+<h1>Learn. Teach. Earn. <span>Grow.</span></h1>
+<p>The world's leading AI-powered education ecosystem with 18 specialized AI tutors, course marketplace, virtual classrooms, certifications, career development, and more — all in one platform.</p>
+<div class="hero-buttons">
+<a href="#pricing" class="btn-primary">Start Learning Free</a>
+<a href="#modules" class="btn-secondary">Explore Platform</a>
+</div>
+<div class="hero-stats">
+<div class="hero-stat"><div class="hero-stat-num">18</div><div class="hero-stat-label">AI Tutors</div></div>
+<div class="hero-stat"><div class="hero-stat-num">7</div><div class="hero-stat-label">Core Modules</div></div>
+<div class="hero-stat"><div class="hero-stat-num">9+</div><div class="hero-stat-label">Revenue Streams</div></div>
+<div class="hero-stat"><div class="hero-stat-num">50+</div><div class="hero-stat-label">Languages</div></div>
+</div>
+</div>
+</section>
+
+<div class="payment-bar">
+💳 Payment Methods: Bank Transfer (UBA 2034326424) • USSD (*737*033*2034326424*AMOUNT#) • Card via Payhip • Crypto (Polygon) • Paystack/Stripe (Coming Soon)
+</div>
+
+<section class="section" id="modules">
+<div class="section-title">
+<h2>7 Core Modules. One Platform.</h2>
+<p>Everything you need to learn, teach, certify, and grow — powered by AI.</p>
+</div>
+<div class="module-grid">
+<div class="module-card">
+<div class="module-icon icon-purple">🤖</div>
+<h3>AI Learning Assistant</h3>
+<p>Your personal AI tutor, available 24/7. Personalized learning plans, homework help, exam prep, and adaptive learning paths.</p>
+<ul><li>24/7 AI tutor chat</li><li>Voice conversations</li><li>Image recognition for problem solving</li><li>Adaptive learning paths</li><li>Learning analytics</li></ul>
+</div>
+<div class="module-card">
+<div class="module-icon icon-green">🎓</div>
+<h3>Course Marketplace</h3>
+<p>Create and sell courses. AI assists with video generation, quiz creation, lesson planning, and content development.</p>
+<ul><li>Create & sell courses</li><li>Live classes</li><li>Bundled offerings</li><li>Subscription content</li><li>AI course creation tools</li></ul>
+</div>
+<div class="module-card">
+<div class="module-icon icon-orange">📚</div>
+<h3>Digital Library</h3>
+<p>Access books, research papers, audiobooks, journals, templates, practice exams, and interactive simulations.</p>
+<ul><li>Books & e-books</li><li>Research papers</li><li>Audiobooks</li><li>Practice exams</li><li>Interactive simulations</li></ul>
+</div>
+<div class="module-card">
+<div class="module-icon icon-blue">📜</div>
+<h3>Certification Platform</h3>
+<p>Issue digital certificates, skills badges, and blockchain-verified credentials that employers can verify.</p>
+<ul><li>Digital certificates</li><li>Skills badges</li><li>Blockchain verification</li><li>Employer-verifiable</li><li>Professional certifications</li></ul>
+</div>
+<div class="module-card">
+<div class="module-icon icon-red">🖥️</div>
+<h3>Virtual Classroom</h3>
+<p>Video conferencing, whiteboard, screen sharing, AI note-taking, polls, and group discussions — all built in.</p>
+<ul><li>Video conferencing</li><li>Interactive whiteboard</li><li>AI note-taking</li><li>Attendance tracking</li><li>Session recording</li></ul>
+</div>
+<div class="module-card">
+<div class="module-icon icon-pink">📝</div>
+<h3>Assessment Engine</h3>
+<p>AI-generated exams, automatic grading, essay evaluation, coding assessments, and proctored testing.</p>
+<ul><li>AI-generated exams</li><li>Automatic grading</li><li>Essay evaluation</li><li>Coding assessments</li><li>Proctoring & reports</li></ul>
+</div>
+<div class="module-card">
+<div class="module-icon icon-indigo">💼</div>
+<h3>Career Development</h3>
+<p>Resume builder, interview simulator, job board, skills assessments, and AI-powered employer matching.</p>
+<ul><li>Resume & portfolio builder</li><li>Interview simulator</li><li>Job board & matching</li><li>Skills assessments</li><li>Career coaching</li></ul>
+</div>
+</div>
+</section>
+
+<section class="section" id="agents" style="background:#F1F5F9;padding:80px 24px">
+<div class="section-title">
+<h2>18 Specialized AI Tutors</h2>
+<p>Subject-specific AI agents trained to teach, guide, and support learners at every level.</p>
+</div>
+<div class="agent-grid" id="agentGrid">
+<div class="agent-card"><div class="agent-avatar">🧠</div><h4>Prof. Alpha</h4><div class="role">Chief Learning Officer</div><div class="specialization">General Learning</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">🔢</div><h4>MathGenius</h4><div class="role">Mathematics Tutor</div><div class="specialization">Mathematics</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">🔬</div><h4>SciMind</h4><div class="role">Science Tutor</div><div class="specialization">Physics • Chemistry • Biology</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">💻</div><h4>CodeMaster</h4><div class="role">Programming Tutor</div><div class="specialization">Python • JS • Java • C++</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">⚕️</div><h4>DocMed</h4><div class="role">Medical Education</div><div class="specialization">Medicine • USMLE Prep</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">⚙️</div><h4>EngPro</h4><div class="role">Engineering Tutor</div><div class="specialization">Mech • Elec • Civil</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">🏛️</div><h4>ArchViz</h4><div class="role">Architecture Tutor</div><div class="specialization">Design • Urban Planning</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">⚖️</div><h4>LegalEagle</h4><div class="role">Law Tutor</div><div class="specialization">Constitutional • Contract Law</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">📈</div><h4>BizWhiz</h4><div class="role">Business Tutor</div><div class="specialization">Strategy • Accounting • MBA</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">💰</div><h4>FinPro</h4><div class="role">Finance Tutor</div><div class="specialization">Finance • CFA • Investment</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">🌍</div><h4>Polyglot</h4><div class="role">Language Tutor</div><div class="specialization">50+ Languages • TOEFL/IELTS</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">🎨</div><h4>ArtSoul</h4><div class="role">Arts & Music Tutor</div><div class="specialization">Art • Music • Creative</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">📖</div><h4>ResearchBot</h4><div class="role">Research Assistant</div><div class="specialization">Research • Thesis • Data</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">✍️</div><h4>WriteWise</h4><div class="role">Writing Coach</div><div class="specialization">Essays • Academic • Creative</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">🎯</div><h4>CareerCoach</h4><div class="role">Career Coach</div><div class="specialization">Resume • Interview • Jobs</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">📝</div><h4>ExamPrep</h4><div class="role">Exam Preparation</div><div class="specialization">WAEC • JAMB • GRE • SAT</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">📋</div><h4>CurriculumAI</h4><div class="role">Curriculum Designer</div><div class="specialization">Lesson Plans • Syllabus</div><div class="status">Active</div></div>
+<div class="agent-card"><div class="agent-avatar">📊</div><h4>AnalyticsAI</h4><div class="role">Learning Analytics</div><div class="specialization">Performance • Insights</div><div class="status">Active</div></div>
+</div>
+</section>
+
+<section class="section" id="revenue">
+<div class="section-title">
+<h2>9+ Revenue Streams</h2>
+<p>Multiple ways to generate income — for students, teachers, institutions, and the platform.</p>
+</div>
+<div class="revenue-grid">
+<div class="revenue-card"><h4>👨‍🎓 Student Revenue</h4><p>Subscriptions, premium plans, AI tutor access, certificate fees, exam fees, and coaching sessions.</p><div class="streams"><span>Monthly subscriptions</span><span>Premium plans</span><span>Certificate fees</span><span>Exam fees</span></div></div>
+<div class="revenue-card"><h4>👨‍🏫 Teacher Revenue</h4><p>Course sales, live classes, consulting, mentorship, and resource sales. Platform earns commission.</p><div class="streams"><span>Course sales</span><span>Live classes</span><span>Consulting</span><span>Resource sales</span></div></div>
+<div class="revenue-card"><h4>🏫 Institutional Revenue</h4><p>Enterprise packages for schools, universities, governments, NGOs, and corporate training.</p><div class="streams"><span>Annual licenses</span><span>User-based pricing</span><span>White-label</span><span>Corporate training</span></div></div>
+<div class="revenue-card"><h4>🛒 Marketplace Revenue</h4><p>Sell books, e-books, templates, notes, software, educational games, and lab simulations.</p><div class="streams"><span>Digital products</span><span>E-books</span><span>Templates</span><span>Educational games</span></div></div>
+<div class="revenue-card"><h4>📢 Advertising Revenue</h4><p>Sponsored courses, university advertisements, recruitment ads, and scholarship promotions.</p><div class="streams"><span>Sponsored courses</span><span>University ads</span><span>Recruitment ads</span></div></div>
+<div class="revenue-card"><h4>🎯 Recruitment Services</h4><p>Employers pay for talent search, candidate matching, job postings, and recruitment analytics.</p><div class="streams"><span>Talent search</span><span>Candidate matching</span><span>Job postings</span></div></div>
+<div class="revenue-card"><h4>🤖 AI Services</h4><p>AI lesson planning, content generation, exam creation, curriculum development, and translation via API.</p><div class="streams"><span>AI lesson planning</span><span>AI content generation</span><span>AI grading</span><span>API access</span></div></div>
+<div class="revenue-card"><h4>🏢 Corporate Training</h4><p>Employee training, compliance courses, leadership development, and professional certifications.</p><div class="streams"><span>Employee training</span><span>Compliance</span><span>Leadership dev</span></div></div>
+</div>
+</section>
+
+<div class="gamification">
+<h2>🎮 Learn. Play. Earn.</h2>
+<p>Education should be fun. Our gamification system keeps learners motivated and engaged.</p>
+<div class="gamification-features">
+<span>🔥 Learning Streaks</span>
+<span>⭐ XP Points</span>
+<span>🪙 Coins</span>
+<span>🏆 Leaderboards</span>
+<span>🎯 Challenges</span>
+<span>🎟️ Tournaments</span>
+<span>🏅 Achievement Badges</span>
+<span>🎁 Referral Rewards</span>
+</div>
+</div>
+
+<section class="section" id="pricing">
+<div class="section-title">
+<h2>Simple, Transparent Pricing</h2>
+<p>Start free. Upgrade when you're ready. Cancel anytime.</p>
+</div>
+<div class="pricing-grid">
+<div class="pricing-card">
+<h3>Free</h3>
+<div class="price">₦0<small>/month</small></div>
+<p style="color:var(--text-light);font-size:14px">Perfect for getting started</p>
+<ul class="features">
+<li>Access to 5 AI tutors</li><li>Browse free courses</li><li>Digital library access</li><li>Community forums</li><li>Basic learning analytics</li>
+</ul>
+<a href="#" class="btn btn-secondary-plan">Get Started Free</a>
+</div>
+<div class="pricing-card featured">
+<h3>Basic</h3>
+<div class="price">₦2,500<small>/month</small></div>
+<p style="color:var(--text-light);font-size:14px">For serious learners</p>
+<ul class="features">
+<li>All 18 AI tutors</li><li>Unlimited free courses</li><li>Assessment engine</li><li>Progress tracking</li><li>Certificate of completion</li><li>Gamification rewards</li>
+</ul>
+<a href="#" class="btn btn-primary-plan">Choose Basic</a>
+</div>
+<div class="pricing-card">
+<h3>Premium</h3>
+<div class="price">₦5,000<small>/month</small></div>
+<p style="color:var(--text-light);font-size:14px">For ambitious students</p>
+<ul class="features">
+<li>Everything in Basic</li><li>Premium courses included</li><li>1-on-1 AI tutoring</li><li>Blockchain certificates</li><li>Career development tools</li><li>Priority support</li><li>Offline learning</li>
+</ul>
+<a href="#" class="btn btn-secondary-plan">Choose Premium</a>
+</div>
+<div class="pricing-card">
+<h3>Enterprise</h3>
+<div class="price">₦50,000<small>/year</small></div>
+<p style="color:var(--text-light);font-size:14px">For institutions & corporations</p>
+<ul class="features">
+<li>Everything in Premium</li><li>White-label deployment</li><li>Custom AI agents</li><li>Admin dashboards</li><li>API access</li><li>Dedicated support</li><li>Custom integrations</li>
+</ul>
+<a href="#" class="btn btn-secondary-plan">Contact Sales</a>
+</div>
+</div>
+</section>
+
+<section class="section" id="community">
+<div class="section-title">
+<h2>Join a Global Community</h2>
+<p>Connect, learn, and grow with learners and educators worldwide.</p>
+</div>
+<div class="module-grid" style="max-width:800px;margin:0 auto">
+<div class="module-card"><div class="module-icon icon-teal">💬</div><h3>Student Forums</h3><p>Ask questions, share knowledge, and collaborate with students worldwide.</p></div>
+<div class="module-card"><div class="module-icon icon-purple">👥</div><h3>Study Groups</h3><p>Form study groups, join clubs, and participate in events and hackathons.</p></div>
+<div class="module-card"><div class="module-icon icon-green">🤝</div><h3>Mentorship</h3><p>Connect with mentors or become one. Share your expertise and guide others.</p></div>
+</div>
+</section>
+
+<section class="section" style="text-align:center;padding-bottom:120px">
+<div class="badge-bar">
+<span>🔒 Multi-Factor Authentication</span><span>🔐 End-to-End Encryption</span><span>🌍 GDPR Compliant</span><span>📱 Mobile-First</span><span>🤖 AI-Powered</span>
+</div>
+<h2 style="font-size:36px;font-weight:800;margin-bottom:16px">Ready to Transform Education?</h2>
+<p style="font-size:18px;color:var(--text-light);margin-bottom:32px">Join the EduWealth AI ecosystem today.</p>
+<div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+<a href="#" class="btn-primary" style="text-decoration:none">Start Learning Free</a>
+<a href="https://wa.me/2348028687857" class="btn-secondary" style="text-decoration:none">WhatsApp Us</a>
+</div>
+</section>
+
+<footer class="footer">
+<div class="footer-logo">📚 EduWealth AI</div>
+<p>The world's leading AI-powered education ecosystem</p>
+<div class="footer-links">
+<a href="#modules">Modules</a>
+<a href="#agents">AI Tutors</a>
+<a href="#pricing">Pricing</a>
+<a href="#revenue">Revenue</a>
+<a href="https://wa.me/2348028687857">Contact</a>
+</div>
+<p style="margin-top:16px;font-size:13px">Payment: UBA 2034326424 • USSD: *737*033*2034326424*AMOUNT# • Payhip • Crypto</p>
+<div class="footer-bottom">© 2026 EduWealth AI — Built in Nigeria 🇳🇬 — Part of the Harz Ecosystem</div>
+</footer>
+
+<script>
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}})});
+// Animate agent cards on scroll
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}})},{threshold:0.1});
+document.querySelectorAll('.agent-card').forEach((c,i)=>{c.style.opacity='0';c.style.transform='translateY(20px)';c.style.transition=`opacity 0.5s ${i*0.05}s,transform 0.5s ${i*0.05}s`;observer.observe(c)});
+</script>
+</body>
+</html>
